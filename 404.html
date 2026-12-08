@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="tech">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>页面未找到 · 墨间</title>
+<meta name="description" content="这一页走丢了。">
+<meta name="author" content="林墨">
+<meta name="theme-color" content="#070b14">
+<meta property="og:site_name" content="墨间">
+<meta property="og:title" content="页面未找到 · 墨间">
+<meta property="og:description" content="这一页走丢了。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://huqin119.github.io/mojian/assets/img/og.png">
+<link rel="canonical" href="https://huqin119.github.io/mojian/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/main.css">
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get('theme');
+    var t = q || localStorage.getItem('mojian-theme');
+    if (['tech', 'ink', 'min'].indexOf(t) < 0) t = 'tech';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) { /* noop */ }
+})();
+</script>
+
+</head>
+<body class="page-404">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="bg" aria-hidden="true">
+  <canvas id="stars"></canvas>
+  <div class="bg-grid"></div>
+  <div class="bg-ink"></div>
+  <div class="bg-noise"></div>
+</div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<header class="site-header" data-header>
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="墨间 首页">
+      <span class="brand-mark">墨</span>
+      <span class="brand-text"><strong>墨间</strong><em>MOJIAN</em></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航"><a href="index.html"><span>首页</span><em>Index</em></a><a href="articles.html"><span>文章</span><em>Writing</em></a><a href="about.html"><span>关于</span><em>About</em></a></nav>
+    <div class="header-actions">
+      <div class="theme-switch" role="group" aria-label="选择视觉主题">
+        <button type="button" class="theme-btn" data-set-theme="tech" title="科技风" aria-pressed="false"><i class="theme-dot dot-tech"></i><span>科技</span></button>
+        <button type="button" class="theme-btn" data-set-theme="ink" title="古风" aria-pressed="false"><i class="theme-dot dot-ink"></i><span>古风</span></button>
+        <button type="button" class="theme-btn" data-set-theme="min" title="简约风" aria-pressed="false"><i class="theme-dot dot-min"></i><span>简约</span></button>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="notfound">
+  <p class="eyebrow">404 <i>/</i> LOST IN SPACE</p>
+  <h1>这一页<br>走丢了<span>。</span></h1>
+  <p>你要找的页面不在这里，也许它被删掉，也许链接写错了。</p>
+  <a class="btn btn-primary" href="index.html"><span>回到首页</span><b>→</b></a>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="墨间 首页">
+        <span class="brand-mark">墨</span>
+        <span class="brand-text"><strong>墨间</strong><em>MOJIAN</em></span>
+      </a>
+      <p>在代码与文字之间，留一处空白。</p>
+      <p class="footer-loc">杭州 · 前端工程师 / 写作者</p>
+    </div>
+    <div class="footer-col">
+      <h4>浏览</h4>
+      <a href="index.html">首页</a>
+      <a href="articles.html">全部文章</a>
+      <a href="about.html">关于我</a>
+    </div>
+    <div class="footer-col">
+      <h4>联系</h4>
+      <a href="mailto:hello@mojian.dev">写一封邮件</a>
+      <a href="https://github.com/huqin119" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:hello@mojian.dev?subject=%E8%AE%A2%E9%98%85%E5%A2%A8%E9%97%B4">订阅更新</a>
+    </div>
+    <div class="footer-col footer-note">
+      <h4>关于本站</h4>
+      <p>原生 HTML / CSS / JS 手写，托管于 GitHub Pages。没有广告，没有算法推荐。</p>
+      <p class="footer-theme-tip">按 <kbd>T</kbd> 切换主题</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 墨间 · 林墨</span>
+    <span class="footer-made">用文字与 CSS 手工搭建 <i>◆</i></span>
+  </div>
+</footer>
+<button type="button" class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><div class="noscript">本站需要启用 JavaScript 才能切换主题与搜索文章，但所有正文都可以直接阅读。</div></noscript>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

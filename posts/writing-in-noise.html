@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="tech">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在噪声中写作 · 墨间</title>
+<meta name="description" content="我们并不缺少表达的工具，缺少的是安静坐下来的理由。关于注意力、仪式感，以及把发布当成一种练习。">
+<meta name="author" content="林墨">
+<meta name="theme-color" content="#070b14">
+<meta property="og:site_name" content="墨间">
+<meta property="og:title" content="在噪声中写作 · 墨间">
+<meta property="og:description" content="我们并不缺少表达的工具，缺少的是安静坐下来的理由。关于注意力、仪式感，以及把发布当成一种练习。">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://huqin119.github.io/mojian/assets/img/og.png">
+<link rel="canonical" href="https://huqin119.github.io/mojian/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/main.css">
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get('theme');
+    var t = q || localStorage.getItem('mojian-theme');
+    if (['tech', 'ink', 'min'].indexOf(t) < 0) t = 'tech';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) { /* noop */ }
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "在噪声中写作", "description": "我们并不缺少表达的工具，缺少的是安静坐下来的理由。关于注意力、仪式感，以及把发布当成一种练习。", "datePublished": "2026-11-28", "author": {"@type": "Person", "name": "林墨"}, "keywords": "随笔, 写作", "inLanguage": "zh-CN"}</script>
+</head>
+<body class="page-post">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="bg" aria-hidden="true">
+  <canvas id="stars"></canvas>
+  <div class="bg-grid"></div>
+  <div class="bg-ink"></div>
+  <div class="bg-noise"></div>
+</div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<header class="site-header" data-header>
+  <div class="header-inner">
+    <a class="brand" href="../index.html" aria-label="墨间 首页">
+      <span class="brand-mark">墨</span>
+      <span class="brand-text"><strong>墨间</strong><em>MOJIAN</em></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航"><a href="../index.html"><span>首页</span><em>Index</em></a><a href="../articles.html" class="active" aria-current="page"><span>文章</span><em>Writing</em></a><a href="../about.html"><span>关于</span><em>About</em></a></nav>
+    <div class="header-actions">
+      <div class="theme-switch" role="group" aria-label="选择视觉主题">
+        <button type="button" class="theme-btn" data-set-theme="tech" title="科技风" aria-pressed="false"><i class="theme-dot dot-tech"></i><span>科技</span></button>
+        <button type="button" class="theme-btn" data-set-theme="ink" title="古风" aria-pressed="false"><i class="theme-dot dot-ink"></i><span>古风</span></button>
+        <button type="button" class="theme-btn" data-set-theme="min" title="简约风" aria-pressed="false"><i class="theme-dot dot-min"></i><span>简约</span></button>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="reading-progress" aria-hidden="true"><span id="readingBar"></span></div>
+<article class="post-page">
+  <header class="post-header" id="top">
+    <a class="back-link" href="../articles.html"><span>←</span> 返回文章</a>
+    <div class="post-tags"><span>随笔</span><span>写作</span></div>
+    <h1>在噪声中写作</h1>
+    <p class="post-sub">当世界越来越吵，我们如何为自己留一张安静的书桌。</p>
+    <div class="post-meta post-meta--lg">
+      <time datetime="2026-11-28">2026.11.28</time><i></i><span>8 分钟阅读</span><i></i><span>林墨</span>
+    </div>
+  </header>
+  <div class="post-layout">
+    <div class="post-main">
+      <div class="post-banner cover-1">
+        <span class="cover-no">NO. 01 / 2026</span>
+        <span class="cover-glyph">在</span>
+        <span class="cover-line"></span>
+      </div>
+      <div class="prose">
+<p class="lead">凌晨一点，我关掉最后一个标签页，发现今天什么都没写。不是没有时间，而是时间被切成了太多碎片，每一片都不够放下一个完整的句子。</p>
+
+<p>第二天我复盘了一整天：回消息、开会、刷到一条有趣的推文、顺手点开评论区，然后在愤怒和疲惫之间来回切换。看起来一直很忙，实际上只是被推着走。</p>
+
+<h2 id="sec-1">一、噪声不是敌人，是背景</h2>
+
+<p>我们习惯把分心归咎于手机、消息和无穷无尽的推送。但即使把这些全部关掉，噪声依然在：对效率的焦虑，对落伍的恐惧，对“写了有没有人看”的算计。它们没有声音，却比任何提示音都吵。</p>
+
+<p>所以问题也许不是如何消灭噪声，而是如何与它共处。就像住在临街的房间，起初夜夜失眠，后来你学会了把车流听成潮汐。</p>
+
+<h2 id="sec-2">二、给写作一个固定的入口</h2>
+
+<p>我不再等“有状态”才写。每天晚上九点半，泡一杯茶，把手机放到另一个房间，打开同一个空白文档。前十分钟通常很糟，写的都是废话。但身体会记住这个动作：坐下，意味着开始。</p>
+
+<p>仪式感听起来玄，其实是在给大脑修一条短路：不必每天重新决定“现在要不要写”，而是到了这个时间，手先动起来。</p>
+
+<h2 id="sec-3">三、先写脏的，再写好的</h2>
+
+<p>初稿的唯一任务，是存在。</p>
+
+<p>不要一边写一边改，那会让两个不同的人格抢同一支笔。写的时候，允许句子笨拙、逻辑松散、比喻陈腐；改的时候，再变成那个挑剔的编辑。把创造和审判分开，是效率最高的自我协作。</p>
+
+<blockquote>写作不是把想清楚的东西写下来，而是借着写，把自己想清楚。</blockquote>
+
+<p>我常在第二遍修改时才发现：原来我想说的不是这件事。那个真正的念头，藏在第三段一句不起眼的废话里。如果第一遍就追求完美，它大概永远没有机会浮出来。</p>
+
+<h2 id="sec-4">四、把发布当成一种练习</h2>
+
+<p>以前我把“发布”看得很重，仿佛点下按钮的那一刻，作品就不再属于自己。后来我把它降级成一次练习：发出去，收到反馈，然后继续写下一篇。</p>
+
+<p>不是每一次都要成为代表作。保持手上有一件正在做的东西，比反复打磨一件旧东西更重要。</p>
+
+<p>现在，晚上十点，我又坐回桌前。窗外有车经过，楼下有人在说话，世界依然很吵。但我已经写下了第一句。</p>
+</div>
+      <div class="post-end"><span>完</span><i></i><em>写于 2026.11.28</em></div>
+      <div class="post-share">
+        <span>这篇文章对你有用吗？</span>
+        <button type="button" class="share-btn" data-copy-link>复制链接</button>
+        <a class="share-btn" href="mailto:hello@mojian.dev?subject=%E5%85%B3%E4%BA%8E%E3%80%8A在噪声中写作%E3%80%8B">写信聊聊</a>
+      </div>
+      <nav class="post-pager" aria-label="文章翻页"><a class="pager-item pager-next" href="blog-without-framework.html"><span>下一篇 →</span><strong>不用框架，搭一个能呼吸的博客</strong></a></nav>
+    </div>
+    <aside class="toc" aria-label="文章目录">
+      <p class="toc-title">目录 <span>CONTENTS</span></p>
+      <ol><li><a href="#sec-1"><span>01</span>一、噪声不是敌人，是背景</a></li><li><a href="#sec-2"><span>02</span>二、给写作一个固定的入口</a></li><li><a href="#sec-3"><span>03</span>三、先写脏的，再写好的</a></li><li><a href="#sec-4"><span>04</span>四、把发布当成一种练习</a></li></ol>
+      <a class="toc-top" href="#top">回到顶部 ↑</a>
+    </aside>
+  </div>
+</article>
+<section class="section related-section">
+  <div class="section-head"><h2><span class="idx">NEXT</span> 继续阅读</h2><a class="section-link" href="../articles.html">全部文章 <span>→</span></a></div>
+  <div class="post-grid"><a class="post-card reveal" style="--d:0s" href="../posts/blog-without-framework.html" data-tags="技术|前端" data-title="不用框架，搭一个能呼吸的博客" data-excerpt="没有框架、没有构建、没有依赖。聊聊这个博客背后的取舍，以及为什么“少”是一种更难的克制。">
+  <div class="card-cover cover-2">
+    <span class="cover-no">NO. 02</span>
+    <span class="cover-glyph">不</span>
+    <span class="cover-line"></span>
+  </div>
+  <div class="card-body">
+    <div class="post-tags"><span>技术</span><span>前端</span></div>
+    <h3>不用框架，搭一个能呼吸的博客</h3>
+    <p>没有框架、没有构建、没有依赖。聊聊这个博客背后的取舍，以及为什么“少”是一种更难的克制。</p>
+    <div class="post-meta"><time datetime="2026-11-12">2026.11.12</time><i></i><span>12 分钟阅读</span></div>
+    <span class="card-arrow">阅读全文 <b>→</b></span>
+  </div>
+</a><a class="post-card reveal" style="--d:0s" href="../posts/city-night.html" data-tags="生活|随笔" data-title="城市的夜与慢" data-excerpt="从地铁口到便利店，从车流到猫。一些关于夜晚、步行和慢下来的碎片。">
+  <div class="card-cover cover-3">
+    <span class="cover-no">NO. 03</span>
+    <span class="cover-glyph">城</span>
+    <span class="cover-line"></span>
+  </div>
+  <div class="card-body">
+    <div class="post-tags"><span>生活</span><span>随笔</span></div>
+    <h3>城市的夜与慢</h3>
+    <p>从地铁口到便利店，从车流到猫。一些关于夜晚、步行和慢下来的碎片。</p>
+    <div class="post-meta"><time datetime="2026-10-30">2026.10.30</time><i></i><span>6 分钟阅读</span></div>
+    <span class="card-arrow">阅读全文 <b>→</b></span>
+  </div>
+</a><a class="post-card reveal" style="--d:0s" href="../posts/zhuangzi-useless.html" data-tags="阅读|古风" data-title="无用之用：重读《庄子·人间世》" data-excerpt="树因无用而长寿，人却常因“有用”而疲惫。重读《人间世》，想想我们正在用谁的尺子丈量自己。">
+  <div class="card-cover cover-4">
+    <span class="cover-no">NO. 04</span>
+    <span class="cover-glyph">无</span>
+    <span class="cover-line"></span>
+  </div>
+  <div class="card-body">
+    <div class="post-tags"><span>阅读</span><span>古风</span></div>
+    <h3>无用之用：重读《庄子·人间世》</h3>
+    <p>树因无用而长寿，人却常因“有用”而疲惫。重读《人间世》，想想我们正在用谁的尺子丈量自己。</p>
+    <div class="post-meta"><time datetime="2026-10-08">2026.10.08</time><i></i><span>9 分钟阅读</span></div>
+    <span class="card-arrow">阅读全文 <b>→</b></span>
+  </div>
+</a></div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" aria-label="墨间 首页">
+        <span class="brand-mark">墨</span>
+        <span class="brand-text"><strong>墨间</strong><em>MOJIAN</em></span>
+      </a>
+      <p>在代码与文字之间，留一处空白。</p>
+      <p class="footer-loc">杭州 · 前端工程师 / 写作者</p>
+    </div>
+    <div class="footer-col">
+      <h4>浏览</h4>
+      <a href="../index.html">首页</a>
+      <a href="../articles.html">全部文章</a>
+      <a href="../about.html">关于我</a>
+    </div>
+    <div class="footer-col">
+      <h4>联系</h4>
+      <a href="mailto:hello@mojian.dev">写一封邮件</a>
+      <a href="https://github.com/huqin119" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:hello@mojian.dev?subject=%E8%AE%A2%E9%98%85%E5%A2%A8%E9%97%B4">订阅更新</a>
+    </div>
+    <div class="footer-col footer-note">
+      <h4>关于本站</h4>
+      <p>原生 HTML / CSS / JS 手写，托管于 GitHub Pages。没有广告，没有算法推荐。</p>
+      <p class="footer-theme-tip">按 <kbd>T</kbd> 切换主题</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 墨间 · 林墨</span>
+    <span class="footer-made">用文字与 CSS 手工搭建 <i>◆</i></span>
+  </div>
+</footer>
+<button type="button" class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><div class="noscript">本站需要启用 JavaScript 才能切换主题与搜索文章，但所有正文都可以直接阅读。</div></noscript>
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>

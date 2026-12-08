@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://huqin119.github.io/mojian/sitemap.xml

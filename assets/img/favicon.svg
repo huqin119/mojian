@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="墨间">
+  <rect width="64" height="64" rx="14" fill="#070b14"/>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="none" stroke="#3fe0ff" stroke-opacity=".45"/>
+  <text x="32" y="45" text-anchor="middle" font-size="38" font-family="Songti SC, STSong, SimSun, serif" fill="#e8f1ff">墨</text>
+  <circle cx="49" cy="15" r="3" fill="#3fe0ff"/>
+</svg>

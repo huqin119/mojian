@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="tech">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨间 · 在代码与文字之间</title>
+<meta name="description" content="墨间是林墨的个人博客，记录前端技术、阅读与生活里那些值得停一下的瞬间。">
+<meta name="author" content="林墨">
+<meta name="theme-color" content="#070b14">
+<meta property="og:site_name" content="墨间">
+<meta property="og:title" content="墨间 · 在代码与文字之间">
+<meta property="og:description" content="墨间是林墨的个人博客，记录前端技术、阅读与生活里那些值得停一下的瞬间。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://huqin119.github.io/mojian/assets/img/og.png">
+<link rel="canonical" href="https://huqin119.github.io/mojian/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/main.css">
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get('theme');
+    var t = q || localStorage.getItem('mojian-theme');
+    if (['tech', 'ink', 'min'].indexOf(t) < 0) t = 'tech';
+    document.documentElement.setAttribute('data-theme', t);
+  } catch (e) { /* noop */ }
+})();
+</script>
+
+</head>
+<body class="page-home">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="bg" aria-hidden="true">
+  <canvas id="stars"></canvas>
+  <div class="bg-grid"></div>
+  <div class="bg-ink"></div>
+  <div class="bg-noise"></div>
+</div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<header class="site-header" data-header>
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="墨间 首页">
+      <span class="brand-mark">墨</span>
+      <span class="brand-text"><strong>墨间</strong><em>MOJIAN</em></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航"><a href="index.html" class="active" aria-current="page"><span>首页</span><em>Index</em></a><a href="articles.html"><span>文章</span><em>Writing</em></a><a href="about.html"><span>关于</span><em>About</em></a></nav>
+    <div class="header-actions">
+      <div class="theme-switch" role="group" aria-label="选择视觉主题">
+        <button type="button" class="theme-btn" data-set-theme="tech" title="科技风" aria-pressed="false"><i class="theme-dot dot-tech"></i><span>科技</span></button>
+        <button type="button" class="theme-btn" data-set-theme="ink" title="古风" aria-pressed="false"><i class="theme-dot dot-ink"></i><span>古风</span></button>
+        <button type="button" class="theme-btn" data-set-theme="min" title="简约风" aria-pressed="false"><i class="theme-dot dot-min"></i><span>简约</span></button>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow hero-eyebrow"><span class="pulse"></span> PERSONAL BLOG <i>/</i> EST. 2026</p>
+    <h1 class="hero-title">
+      <span class="line"><span class="line-inner">在代码</span></span>
+      <span class="line"><span class="line-inner">与<em>文字</em>之间</span></span>
+    </h1>
+    <p class="hero-desc">我是林墨，一名前端工程师，也是一个迟钝的写作者。在这里记录技术、阅读，以及生活里那些值得停一下的瞬间。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="articles.html"><span>开始阅读</span><b>→</b></a>
+      <a class="btn btn-ghost" href="about.html">关于我</a>
+    </div>
+    <dl class="hero-stats">
+      <div><dt>文章</dt><dd>06</dd></div>
+      <div><dt>主题</dt><dd>03</dd></div>
+      <div><dt>更新</dt><dd>2026.12</dd></div>
+    </dl>
+  </div>
+  <div class="hero-art">
+    <div class="art art-tech" aria-hidden="true">
+      <div class="terminal">
+        <div class="terminal-bar"><span class="terminal-dots"><i></i><i></i><i></i></span><span class="terminal-title">mojian@localhost — zsh</span></div>
+        <div class="terminal-body">
+          <p><span class="t-prompt">➜ ~</span> whoami</p>
+          <p class="t-out">林墨 · front-end engineer</p>
+          <p><span class="t-prompt">➜ ~</span> cat now.txt</p>
+          <p class="t-out">写代码，读书，散步，发呆。</p>
+          <p><span class="t-prompt">➜ ~</span> <span class="t-cmd">keep-writing --daily</span><span class="caret"></span></p>
+          <p class="t-ok">✓ 已坚持 1024 天</p>
+        </div>
+        <div class="terminal-foot"><span><i></i> ONLINE</span><span>UTC+8</span></div>
+      </div>
+      <span class="float-chip chip-1">TypeScript</span>
+      <span class="float-chip chip-2">CSS</span>
+      <span class="float-chip chip-3">Writing</span>
+    </div>
+
+    <div class="art art-ink" aria-hidden="true">
+      <div class="ink-scene">
+        <svg class="ink-mountains" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <path class="m1" d="M0 236 L54 168 L92 198 L146 112 L198 186 L244 142 L300 208 L352 164 L400 232 L400 300 L0 300 Z"></path>
+          <path class="m2" d="M0 262 L66 204 L118 240 L176 168 L236 226 L292 188 L344 236 L400 208 L400 300 L0 300 Z"></path>
+          <path class="m3" d="M0 282 L86 238 L152 264 L218 222 L284 258 L344 232 L400 254 L400 300 L0 300 Z"></path>
+        </svg>
+        <div class="ink-poem">
+          <p>山中何事</p>
+          <p>松花酿酒</p>
+          <p>春水煎茶</p>
+        </div>
+        <span class="ink-seal">墨</span>
+        <span class="ink-source">元 · 张可久《人月圆》</span>
+      </div>
+    </div>
+
+    <div class="art art-min" aria-hidden="true">
+      <div class="min-composition">
+        <div class="min-top"><span>PORTFOLIO / 2026</span><span class="min-cross">+</span></div>
+        <div class="min-title">Less<br>but<br>better<span class="min-period">.</span></div>
+        <div class="min-bottom">
+          <span class="min-rule"></span>
+          <p>设计是减去多余，<br>写作也是。</p>
+          <span class="min-dot"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#featured"><span>SCROLL</span><i>↓</i></a>
+</section><div class="marquee" aria-hidden="true">
+  <div class="marquee-track"><span>代码<i>/</i>CODE</span><span>文字<i>/</i>WORDS</span><span>留白<i>/</i>SPACE</span><span>阅读<i>/</i>READING</span><span>生活<i>/</i>LIFE</span><span>设计<i>/</i>DESIGN</span><span>写作<i>/</i>WRITING</span><span>代码<i>/</i>CODE</span><span>文字<i>/</i>WORDS</span><span>留白<i>/</i>SPACE</span><span>阅读<i>/</i>READING</span><span>生活<i>/</i>LIFE</span><span>设计<i>/</i>DESIGN</span><span>写作<i>/</i>WRITING</span></div>
+</div><section class="section featured-section" id="featured">
+  <div class="section-head">
+    <h2><span class="idx">01</span> 精选</h2>
+    <a class="section-link" href="articles.html">全部文章 <span>→</span></a>
+  </div>
+  <a class="featured-card reveal" href="posts/writing-in-noise.html">
+    <div class="featured-cover">
+      <span class="cover-no">FEATURED · NO. 01</span>
+      <span class="cover-glyph">在</span>
+      <span class="cover-caption">ESSAY / 2026</span>
+      <span class="cover-ring"></span>
+    </div>
+    <div class="featured-body">
+      <div class="post-tags"><span>随笔</span><span>写作</span></div>
+      <h3>在噪声中写作</h3>
+      <p>我们并不缺少表达的工具，缺少的是安静坐下来的理由。关于注意力、仪式感，以及把发布当成一种练习。</p>
+      <div class="post-meta"><time datetime="2026-11-28">2026.11.28</time><i></i><span>8 分钟阅读</span></div>
+      <span class="read-more">阅读全文 <b>→</b></span>
+    </div>
+  </a>
+</section><section class="section latest-section">
+  <div class="section-head">
+    <h2><span class="idx">02</span> 最近</h2>
+    <span class="section-note">Writing · Notes · Life</span>
+  </div>
+  <div class="post-grid"><a class="post-card reveal" style="--d:0.0s" href="posts/blog-without-framework.html" data-tags="技术|前端" data-title="不用框架，搭一个能呼吸的博客" data-excerpt="没有框架、没有构建、没有依赖。聊聊这个博客背后的取舍，以及为什么“少”是一种更难的克制。">
+  <div class="card-cover cover-2">
+    <span class="cover-no">NO. 02</span>
+    <span class="cover-glyph">不</span>
+    <span class="cover-line"></span>
+  </div>
+  <div class="card-body">
+    <div class="post-tags"><span>技术</span><span>前端</span></div>
+    <h3>不用框架，搭一个能呼吸的博客</h3>
+    <p>没有框架、没有构建、没有依赖。聊聊这个博客背后的取舍，以及为什么“少”是一种更难的克制。</p>
+    <div class="post-meta"><time datetime="2026-11-12">2026.11.12</time><i></i><span>12 分钟阅读</span></div>
+    <span class="card-arrow">阅读全文 <b>→</b></span>
+  </div>
+</a><a class="post-card reveal" style="--d:0.06s" href="posts/city-night.html" data-tags="生活|随笔" data-title="城市的夜与慢" data-excerpt="从地铁口到便利店，从车流到猫。一些关于夜晚、步行和慢下来的碎片。">
+  <div class="card-cover cover-3">
+    <span class="cover-no">NO. 03</span>
+    <span class="cover-glyph">城</span>
+    <span class="cover-line"></span>
+  </div>
+  <div class="card-body">
+    <div class="post-tags"><span>生活</span><span>随笔</span></div>
+    <h3>城市的夜与慢</h3>
+    <p>从地铁口到便利店，从车流到猫。一些关于夜晚、步行和慢下来的碎片。</p>
+    <div class="post-meta"><time datetime="2026-10-30">2026.10.30</time><i></i><span>6 分钟阅读</span></div>
+    <span class="card-arrow">阅读全文 <b>→</b></span>
+  </div>
+</a><a class="post-card reveal" style="--d:0.12s" href="posts/zhuangzi-useless.html" data-tags="阅读|古风" data-title="无用之用：重读《庄子·人间世》" data-excerpt="树因无用而长寿，人却常因“有用”而疲惫。重读《人间世》，想想我们正在用谁的尺子丈量自己。">
+  <div class="card-cover cover-4">
+    <span class="cover-no">NO. 04</span>
+    <span class="cover-glyph">无</span>
+    <span class="cover-line"></span>
+  </div>
+  <div class="card-body">
+    <div class="post-tags"><span>阅读</span><span>古风</span></div>
+    <h3>无用之用：重读《庄子·人间世》</h3>
+    <p>树因无用而长寿，人却常因“有用”而疲惫。重读《人间世》，想想我们正在用谁的尺子丈量自己。</p>
+    <div class="post-meta"><time datetime="2026-10-08">2026.10.08</time><i></i><span>9 分钟阅读</span></div>
+    <span class="card-arrow">阅读全文 <b>→</b></span>
+  </div>
+</a><a class="post-card reveal" style="--d:0.18s" href="posts/whitespace-design.html" data-tags="设计|前端" data-title="留白不是空：界面里的呼吸感" data-excerpt="空白不是剩余，而是关系。聊聊界面里的三种留白，以及删到不能再删的勇气。">
+  <div class="card-cover cover-5">
+    <span class="cover-no">NO. 05</span>
+    <span class="cover-glyph">留</span>
+    <span class="cover-line"></span>
+  </div>
+  <div class="card-body">
+    <div class="post-tags"><span>设计</span><span>前端</span></div>
+    <h3>留白不是空：界面里的呼吸感</h3>
+    <p>空白不是剩余，而是关系。聊聊界面里的三种留白，以及删到不能再删的勇气。</p>
+    <div class="post-meta"><time datetime="2026-09-21">2026.09.21</time><i></i><span>7 分钟阅读</span></div>
+    <span class="card-arrow">阅读全文 <b>→</b></span>
+  </div>
+</a><a class="post-card reveal" style="--d:0.24s" href="posts/tools-2026.html" data-tags="工具|效率" data-title="我的 2026 工具清单" data-excerpt="又到一年一度重装电脑的时候。写作、编程、阅读、生活，四类工具，一条原则。">
+  <div class="card-cover cover-6">
+    <span class="cover-no">NO. 06</span>
+    <span class="cover-glyph">我</span>
+    <span class="cover-line"></span>
+  </div>
+  <div class="card-body">
+    <div class="post-tags"><span>工具</span><span>效率</span></div>
+    <h3>我的 2026 工具清单</h3>
+    <p>又到一年一度重装电脑的时候。写作、编程、阅读、生活，四类工具，一条原则。</p>
+    <div class="post-meta"><time datetime="2026-09-02">2026.09.02</time><i></i><span>10 分钟阅读</span></div>
+    <span class="card-arrow">阅读全文 <b>→</b></span>
+  </div>
+</a><a class="post-card post-card--more reveal" style="--d:0.4s" href="articles.html">
+  <span class="more-label">ALL WRITING</span>
+  <span class="more-title">全部<br>文章</span>
+  <span class="more-arrow">→</span>
+  <span class="more-count">06 篇 · 持续更新</span>
+</a></div>
+</section><section class="about-strip">
+  <div class="about-strip-inner">
+    <div class="strip-portrait reveal"><span>墨</span><em>LIN MO</em></div>
+    <div class="strip-copy reveal" style="--d:.08s">
+      <p class="eyebrow">ABOUT ME</p>
+      <h2>写代码的人，<br>也在练习好好说话。</h2>
+      <p>白天把界面做得清楚，晚上把想法写得诚实。我相信好的技术和好的文字一样，都是把复杂的事说简单。</p>
+      <a class="link-arrow" href="about.html">关于林墨 <span>→</span></a>
+    </div>
+    <dl class="strip-facts reveal" style="--d:.16s">
+      <div><dt>坐标</dt><dd>杭州</dd></div>
+      <div><dt>在做</dt><dd>前端 / 写作</dd></div>
+      <div><dt>状态</dt><dd>持续更新</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="墨间 首页">
+        <span class="brand-mark">墨</span>
+        <span class="brand-text"><strong>墨间</strong><em>MOJIAN</em></span>
+      </a>
+      <p>在代码与文字之间，留一处空白。</p>
+      <p class="footer-loc">杭州 · 前端工程师 / 写作者</p>
+    </div>
+    <div class="footer-col">
+      <h4>浏览</h4>
+      <a href="index.html">首页</a>
+      <a href="articles.html">全部文章</a>
+      <a href="about.html">关于我</a>
+    </div>
+    <div class="footer-col">
+      <h4>联系</h4>
+      <a href="mailto:hello@mojian.dev">写一封邮件</a>
+      <a href="https://github.com/huqin119" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:hello@mojian.dev?subject=%E8%AE%A2%E9%98%85%E5%A2%A8%E9%97%B4">订阅更新</a>
+    </div>
+    <div class="footer-col footer-note">
+      <h4>关于本站</h4>
+      <p>原生 HTML / CSS / JS 手写，托管于 GitHub Pages。没有广告，没有算法推荐。</p>
+      <p class="footer-theme-tip">按 <kbd>T</kbd> 切换主题</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 墨间 · 林墨</span>
+    <span class="footer-made">用文字与 CSS 手工搭建 <i>◆</i></span>
+  </div>
+</footer>
+<button type="button" class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><div class="noscript">本站需要启用 JavaScript 才能切换主题与搜索文章，但所有正文都可以直接阅读。</div></noscript>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
