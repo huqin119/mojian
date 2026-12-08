@@ -43,19 +43,35 @@ def api(method, path, data=None, ok=(200, 201, 204)):
         body = json.dumps(data).encode("utf-8")
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(API + path, data=body, headers=headers, method=method)
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            raw = resp.read().decode("utf-8")
-            payload = json.loads(raw) if raw else {}
-            return payload
-    except urllib.error.HTTPError as err:
-        raw = err.read().decode("utf-8", "replace")
-        if err.code in ok:
-            try:
-                return json.loads(raw) if raw else {}
-            except json.JSONDecodeError:
-                return {}
-        raise RuntimeError(f"GitHub API {method} {path} -> {err.code}: {raw}") from err
+
+    last_error = None
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                raw = resp.read().decode("utf-8")
+                payload = json.loads(raw) if raw else {}
+                return payload
+        except urllib.error.HTTPError as err:
+            raw = err.read().decode("utf-8", "replace")
+            if err.code in ok:
+                try:
+                    return json.loads(raw) if raw else {}
+                except json.JSONDecodeError:
+                    return {}
+            if err.code in (500, 502, 503, 504) and attempt < 5:
+                print(f"  retry {attempt + 1}/5 after HTTP {err.code}")
+                time.sleep(2 + attempt * 2)
+                continue
+            raise RuntimeError(f"GitHub API {method} {path} -> {err.code}: {raw}") from err
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as err:
+            last_error = err
+            if attempt < 5:
+                print(f"  retry {attempt + 1}/5 after network error: {err}")
+                time.sleep(2 + attempt * 2)
+                continue
+            break
+
+    raise RuntimeError(f"GitHub API {method} {path} failed after retries: {last_error}")
 
 
 def collect_files():
@@ -198,6 +214,7 @@ def verify(url, attempts=30):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--repo", default="mojian")
+    parser.add_argument("--update", action="store_true", help="在已有仓库上追加一次提交")
     args = parser.parse_args()
 
     user = api("GET", "/user")
@@ -205,11 +222,18 @@ def main():
     name = args.repo
     print(f"LOGIN={login}")
     print(f"REPO={name}")
-    repo, created = ensure_repo(login, name)
+    if args.update:
+        repo = api("GET", f"/repos/{login}/{name}")
+        created = False
+    else:
+        repo, created = ensure_repo(login, name)
     print("REPO_URL=" + repo["html_url"])
 
     commit = upload(login, name)
-    pages = ensure_pages(login, name)
+    if args.update:
+        pages = api("GET", f"/repos/{login}/{name}/pages")
+    else:
+        pages = ensure_pages(login, name)
     pages = wait_pages(login, name)
     url = pages.get("html_url") or f"https://{login}.github.io/{name}/"
     if not url.endswith("/"):

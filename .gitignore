@@ -1,4 +1,5 @@
 shots/
+deploy_result.json
 __pycache__/
 *.pyc
 .DS_Store

@@ -101,13 +101,17 @@ def footer(base):
 </footer>"""
 
 
-def shell(title, description, body, base="", active="", body_class="", head_extra="", og_type="website"):
+def shell(title, description, body, base="", active="", body_class="", head_extra="", og_type="website", canonical_path=""):
     canonical = ""
     og_image = ""
+    og_url = ""
     if SITE["url"]:
-        url = SITE["url"].rstrip("/") + "/"
-        canonical = f'<link rel="canonical" href="{url}">'
-        og_image = f'<meta property="og:image" content="{url}assets/img/og.png">'
+        root = SITE["url"].rstrip("/") + "/"
+        page_url = root + canonical_path.lstrip("/") if canonical_path else root
+        if canonical_path is not None:
+            canonical = f'<link rel="canonical" href="{page_url}">'
+            og_url = f'<meta property="og:url" content="{page_url}">'
+        og_image = f'<meta property="og:image" content="{root}assets/img/og.png">'
     return f"""<!doctype html>
 <html lang="zh-CN" data-theme="tech">
 <head>
@@ -122,6 +126,7 @@ def shell(title, description, body, base="", active="", body_class="", head_extr
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="{og_type}">
 {og_image}
+{og_url}
 {canonical}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{base}assets/img/favicon.svg" type="image/svg+xml">
@@ -378,6 +383,7 @@ def articles_page():
         body=body,
         active="articles",
         body_class="page-articles",
+        canonical_path="articles.html",
     )
 
 
@@ -410,19 +416,21 @@ def post_page(post, index):
         pager += f'<a class="pager-item pager-next" href="{older["slug"]}.html"><span>下一篇 →</span><strong>{older["title"]}</strong></a>'
     related = [p for p in POSTS if p["slug"] != post["slug"]][:3]
     related_cards = "".join(post_card(p, "../") for p in related)
-    jsonld = json.dumps(
-        {
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": post["title"],
-            "description": post["excerpt"],
-            "datePublished": post["date"],
-            "author": {"@type": "Person", "name": SITE["author"]},
-            "keywords": ", ".join(post["tags"]),
-            "inLanguage": "zh-CN",
-        },
-        ensure_ascii=False,
-    )
+    jsonld_data = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": post["title"],
+        "description": post["excerpt"],
+        "datePublished": post["date"],
+        "author": {"@type": "Person", "name": SITE["author"]},
+        "keywords": ", ".join(post["tags"]),
+        "inLanguage": "zh-CN",
+    }
+    if SITE["url"]:
+        post_url = SITE["url"].rstrip("/") + f"/posts/{post['slug']}.html"
+        jsonld_data["url"] = post_url
+        jsonld_data["mainEntityOfPage"] = {"@type": "WebPage", "@id": post_url}
+    jsonld = json.dumps(jsonld_data, ensure_ascii=False)
     body = f"""<div class="reading-progress" aria-hidden="true"><span id="readingBar"></span></div>
 <article class="post-page">
   <header class="post-header" id="top">
@@ -471,6 +479,7 @@ def post_page(post, index):
         body_class="page-post",
         head_extra=head_extra,
         og_type="article",
+        canonical_path=f"posts/{post['slug']}.html",
     )
 
 
@@ -549,6 +558,7 @@ def about_page():
         body=body,
         active="about",
         body_class="page-about",
+        canonical_path="about.html",
     )
 
 
@@ -564,6 +574,8 @@ def not_found_page():
         description="这一页走丢了。",
         body=body,
         body_class="page-404",
+        canonical_path=None,
+        head_extra='<meta name="robots" content="noindex">',
     )
 
 
